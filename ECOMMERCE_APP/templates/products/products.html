@@ -1,0 +1,38 @@
+        <!doctype html>
+<html>
+  <head><title>Products</title></head>
+  <body>
+    <h2>Products</h2>
+    <a href="/users/dashboard">Dashboard</a>
+    <table border="1">
+      <tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>SellerID</th><th>Action</th></tr>
+      {% for p in products %}
+      <tr>
+        <td>{{ p['ProductID'] }}</td>
+        <td>{{ p['Name'] }}</td>
+        <td>{{ p['Price'] }}</td>
+        <td>{{ p['Stock'] }}</td>
+        <td>{{ p['SellerID'] }}</td>
+        <td>
+          {% if user and user['Role']=='Customer' %}
+            <form action="/orders/place/{{ p['ProductID'] }}" method="post"><input name="quantity" value="1" size="2"/><button type="submit">Buy</button></form>
+          {% endif %}
+          {% if user and user['Role'] in ['Seller','Admin'] %}
+            <a href="/products/update/{{ p['ProductID'] }}">Edit</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% if user and user['Role'] in ['Seller','Admin'] %}
+    <h3>Add Product</h3>
+    <form method="post" action="/products/add">
+      <input name="name" placeholder="Name" required />
+      <input name="price" placeholder="Price" required />
+      <input name="stock" placeholder="Stock" required />
+      <button type="submit">Add</button>
+    </form>
+    {% endif %}
+  </body>
+</html>

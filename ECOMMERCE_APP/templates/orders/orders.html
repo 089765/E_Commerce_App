@@ -1,0 +1,20 @@
+        <!doctype html>
+<html>
+  <head><title>Orders</title></head>
+  <body>
+    <h2>Orders</h2>
+    <a href="/users/dashboard">Dashboard</a>
+    <table border="1">
+      <tr><th>OrderID</th><th>UserID</th><th>ProductID</th><th>Quantity</th><th>OrderDate</th></tr>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o['OrderID'] }}</td>
+        <td>{{ o['UserID'] }}</td>
+        <td>{{ o['ProductID'] }}</td>
+        <td>{{ o['Quantity'] }}</td>
+        <td>{{ o['OrderDate'] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
